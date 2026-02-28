@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RenovAge Lab | Bio-Tecnología en Nutrición</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+    <style>
+      :root {
+        /* Paleta Serena y Minimalista */
+        --azul-cielo: #e3f2fd;
+        --rosa-crema: #fdf2f8;
+        --blanco-puro: #ffffff;
+        /* Acentos Frutales Vibrantes */
+        --rojo-fresa: #ef4444;
+        --magenta-bright: #db2777;
+        /* Tipografía y Bordes */
+        --gris-carbon: #334155;
+        --azul-marino: #0f172a;
+        --border-soft: rgba(15, 23, 42, 0.05);
+        --gradiente-frutal: linear-gradient(135deg, #ef4444 0%, #db2777 100%);
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Outfit", sans-serif;
+        scroll-behavior: smooth;
+      }
+
+      body {
+        background-color: var(--azul-cielo);
+        color: var(--gris-carbon);
+        line-height: 1.6;
+        overflow-x: hidden;
+      }
+
+      /* --- Custom Scrollbar --- */
+      ::-webkit-scrollbar {
+        width: 10px;
+      }
+      ::-webkit-scrollbar-track {
+        background: var(--azul-cielo);
+      }
+      ::-webkit-scrollbar-thumb {
+        background: var(--gradiente-frutal);
+        border-radius: 10px;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      .gradient-text {
+        background: var(--gradiente-frutal);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        font-weight: 800;
+      }
+
+      /* --- Header --- */
+      header {
+        position: fixed;
+        width: 100%;
+        top: 0;
+        padding: 20px 0;
+        z-index: 1000;
+        transition: 0.4s;
+      }
+      header.scrolled {
+        background: rgba(255, 255, 255, 0.8);
+        backdrop-filter: blur(15px);
+        padding: 12px 0;
+        border-bottom: 1px solid var(--border-soft);
+      }
+      .nav-flex {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .logo-img {
+        height: 45px;
+      }
+
+      /* --- Hero Section --- */
+      .hero {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        padding-top: 100px;
+        background: linear-gradient(
+          180deg,
+          var(--azul-cielo) 0%,
+          var(--rosa-crema) 100%
+        );
+      }
+      .hero-flex {
+        display: flex;
+        align-items: center;
+        gap: 40px;
+        flex-wrap: wrap;
+      }
+      .hero-content {
+        flex: 1.2;
+        min-width: 320px;
+      }
+      .hero h1 {
+        font-size: clamp(2.8rem, 6vw, 4.2rem);
+        line-height: 1.1;
+        margin-bottom: 20px;
+        color: var(--azul-marino);
+      }
+      .hero p {
+        font-size: 1.2rem;
+        margin-bottom: 35px;
+        color: #475569;
+      }
+
+      .hero-image-main {
+        flex: 1;
+        text-align: center;
+      }
+      .hero-image-main img {
+        width: 100%;
+        max-width: 500px;
+        filter: drop-shadow(0 20px 30px rgba(0, 0, 0, 0.08));
+        animation: float 6s ease-in-out infinite;
+      }
+
+      /* --- Features --- */
+      .features {
+        padding: 100px 0;
+        background: var(--blanco-puro);
+      }
+      .feat-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 30px;
+      }
+      .feat-card {
+        background: var(--rosa-crema);
+        padding: 40px;
+        border-radius: 35px;
+        transition: 0.3s;
+        border: 1px solid var(--border-soft);
+      }
+      .feat-card:hover {
+        transform: translateY(-10px);
+        background: var(--blanco-puro);
+        border-color: var(--rojo-fresa);
+        box-shadow: 0 20px 40px rgba(239, 68, 68, 0.1);
+      }
+      .feat-card i {
+        font-size: 2.5rem;
+        margin-bottom: 20px;
+        color: var(--rojo-fresa);
+      }
+
+      /* --- Testimonials --- */
+      .testimonials {
+        padding: 100px 0;
+        background: var(--azul-cielo);
+      }
+      .test-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 30px;
+        margin-top: 50px;
+      }
+      .test-card {
+        background: var(--blanco-puro);
+        padding: 35px;
+        border-radius: 30px;
+        position: relative;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.03);
+      }
+      .test-card img {
+        width: 70px;
+        height: 70px;
+        border-radius: 50%;
+        object-fit: cover;
+        margin-bottom: 20px;
+        border: 3px solid var(--rosa-crema);
+      }
+      .test-card h4 {
+        color: var(--azul-marino);
+        margin-bottom: 5px;
+      }
+      .stars {
+        color: #fbbf24;
+        font-size: 0.9rem;
+        margin-bottom: 15px;
+      }
+
+      /* --- Promo Section --- */
+      .promo-box {
+        background: var(--gradiente-frutal);
+        border-radius: 45px;
+        padding: 70px;
+        display: flex;
+        align-items: center;
+        gap: 50px;
+        color: white;
+        margin: 80px 0;
+      }
+      .promo-text h2 {
+        font-size: 3rem;
+        margin-bottom: 20px;
+        line-height: 1.1;
+      }
+      .promo-img img {
+        width: 100%;
+        max-width: 400px;
+        border-radius: 20px;
+        filter: brightness(1.1);
+      }
+
+      /* --- Buttons --- */
+      .cta-btn {
+        background: var(--gradiente-frutal);
+        color: white;
+        padding: 18px 40px;
+        border-radius: 100px;
+        text-decoration: none;
+        font-weight: 700;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        transition: 0.3s;
+        box-shadow: 0 10px 25px rgba(239, 68, 68, 0.3);
+      }
+      .cta-btn:hover {
+        transform: scale(1.05);
+        box-shadow: 0 15px 30px rgba(239, 68, 68, 0.5);
+      }
+
+      .wa-sticky {
+        position: fixed;
+        bottom: 35px;
+        right: 35px;
+        background: #25d366;
+        width: 65px;
+        height: 65px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 35px;
+        color: white;
+        z-index: 2000;
+        box-shadow: 0 10px 20px rgba(37, 211, 102, 0.3);
+        text-decoration: none;
+      }
+
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-20px);
+        }
+      }
+
+      @media (max-width: 768px) {
+        .hero-flex {
+          flex-direction: column-reverse;
+          text-align: center;
+        }
+        .promo-box {
+          flex-direction: column;
+          padding: 40px;
+          text-align: center;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header id="main-header">
+      <div class="container nav-flex">
+        <div class="logo">
+          <img src="logo.png" alt="RenovAge" class="logo-img" />
+        </div>
+        <a
+          href="https://wa.me/593988744197"
+          class="cta-btn"
+          style="padding: 10px 25px; font-size: 0.85rem"
+          >CONSIGUE EL TUYO</a
+        >
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="container">
+        <div class="hero-flex">
+          <div class="hero-content">
+            <h1>
+              Tu belleza nace <br /><span class="gradient-text"
+                >Desde el Interior</span
+              >
+            </h1>
+            <p>
+              La ciencia del bienestar se une a la nutrición avanzada. Nuestro
+              colágeno hidrolizado bio-activo restaura la elasticidad de tu piel
+              y fortalece tu energía vital con resultados garantizados en 21
+              días.
+            </p>
+            <a href="https://wa.me/593988744197" class="cta-btn"
+              >INICIAR MI TRANSFORMACIÓN <i class="fas fa-arrow-right"></i
+            ></a>
+          </div>
+          <div class="hero-image-main">
+            <img src="./chica.png" alt="Belleza Natural" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="features">
+      <div class="container">
+        <h2
+          style="
+            text-align: center;
+            font-size: 2.8rem;
+            margin-bottom: 60px;
+            color: var(--azul-marino);
+          "
+        >
+          ¿Por qué elegir <span class="gradient-text">RenovAge Lab</span>?
+        </h2>
+        <div class="feat-grid">
+          <div class="feat-card">
+            <i class="fas fa-leaf"></i>
+            <h3>Pureza Orgánica</h3>
+            <p>
+              Fórmula libre de gluten, azúcares añadidos y conservantes
+              artificiales. Solo lo que tu cuerpo necesita.
+            </p>
+          </div>
+          <div class="feat-card">
+            <i class="fas fa-microscope"></i>
+            <h3>Tecnología Bio-Sync</h3>
+            <p>
+              Péptidos de colágeno optimizados para una absorción inmediata del
+              98% en el torrente sanguíneo.
+            </p>
+          </div>
+          <div class="feat-card">
+            <i class="fas fa-spa"></i>
+            <h3>Bienestar Holístico</h3>
+            <p>
+              No solo piel radiante; fortalecemos tus articulaciones y cabello
+              para un equilibrio total.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="testimonials">
+      <div class="container">
+        <h2
+          style="
+            text-align: center;
+            font-size: 2.8rem;
+            color: var(--azul-marino);
+          "
+        >
+          Experiencias de <span class="gradient-text">Renovación</span>
+        </h2>
+        <div class="test-grid">
+          <div class="test-card">
+            <img src="maría.jpg" alt="María" />
+            <div class="stars">
+              <i class="fas fa-star"></i><i class="fas fa-star"></i
+              ><i class="fas fa-star"></i><i class="fas fa-star"></i
+              ><i class="fas fa-star"></i>
+            </div>
+            <h4>María Fernanda P.</h4>
+            <p>
+              "A mis 42 años, sentía que mi piel perdía vida. Con RenovAge, mis
+              líneas de expresión se suavizaron y mis uñas están más fuertes que
+              nunca."
+            </p>
+          </div>
+          <div class="test-card">
+            <img src="josé.jpg" alt="José" />
+            <div class="stars">
+              <i class="fas fa-star"></i><i class="fas fa-star"></i
+              ><i class="fas fa-star"></i><i class="fas fa-star"></i
+              ><i class="fas fa-star"></i>
+            </div>
+            <h4>José Antonio M.</h4>
+            <p>
+              "Como deportista, el dolor de rodillas era constante. Este
+              colágeno cambió mi rendimiento. ¡Me siento con la energía de los
+              20!"
+            </p>
+          </div>
+          <div class="test-card">
+            <img src="alicia.jpg" alt="Alicia" />
+            <div class="stars">
+              <i class="fas fa-star"></i><i class="fas fa-star"></i
+              ><i class="fas fa-star"></i><i class="fas fa-star"></i
+              ><i class="fas fa-star"></i>
+            </div>
+            <h4>Alicia Rivas</h4>
+            <p>
+              "Buscaba algo natural y honesto. La transparencia de la marca y
+              los resultados rápidos me convencieron. ¡Totalmente recomendado!"
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="container">
+      <div class="promo-box">
+        <div class="promo-text">
+          <h2>Lleva el Kit de <br />Transformación Total</h2>
+          <p style="font-size: 1.2rem; margin-bottom: 30px">
+            Incluye Colágeno en Polvo + Suplemento Caps + Crema Bio-Reparadora
+            con un 20% de descuento exclusivo.
+          </p>
+          <a
+            href="https://wa.me/593988744197"
+            class="cta-btn"
+            style="background: white; color: var(--rojo-fresa)"
+            >PEDIR AHORA POR WHATSAPP</a
+          >
+        </div>
+        <div class="promo-img">
+          <img src="kit_productos.png" alt="Kit Completo" />
+        </div>
+      </div>
+    </section>
+
+    <a href="https://wa.me/593988744197" class="wa-sticky" target="_blank"
+      ><i class="fab fa-whatsapp"></i
+    ></a>
+
+    <footer
+      style="
+        padding: 60px 0;
+        text-align: center;
+        background: var(--blanco-puro);
+        border-top: 1px solid var(--border-soft);
+      "
+    >
+      <img
+        src="logo.png"
+        alt="Logo"
+        style="height: 40px; opacity: 0.5; margin-bottom: 20px"
+      />
+      <p style="color: #64748b; font-weight: 600">
+        &copy; 2026 RenovAge Lab Ecuador. Salud, Belleza y Ciencia.
+      </p>
+    </footer>
+
+    <script>
+      window.addEventListener("scroll", function () {
+        const header = document.getElementById("main-header");
+        if (window.scrollY > 50) header.classList.add("scrolled");
+        else header.classList.remove("scrolled");
+      });
+    </script>
+  </body>
+</html>
